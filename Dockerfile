@@ -1,10 +1,10 @@
-FROM crashvb/supervisord:202610210041@sha256:689d6c587164f57d8ea8888265850c3d6c65e020d345a82f772eacfed9ec0f82
+FROM crashvb/supervisord:202612220244@sha256:e651da4293912c4ed9ac60db99bbb2c0323ccde82cfc9f2459acfe7d6921133c
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:689d6c587164f57d8ea8888265850c3d6c65e020d345a82f772eacfed9ec0f82" \
-	org.opencontainers.image.base.name="crashvb/supervisord:202610210041" \
+	org.opencontainers.image.base.digest="sha256:e651da4293912c4ed9ac60db99bbb2c0323ccde82cfc9f2459acfe7d6921133c" \
+	org.opencontainers.image.base.name="crashvb/supervisord:202612220244" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Image containing jenkins." \
 	org.opencontainers.image.licenses="Apache-2.0" \
