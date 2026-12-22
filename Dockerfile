@@ -1,10 +1,10 @@
-FROM crashvb/supervisord:202508010207@sha256:3da6ccd0b750c1895c467794e49673b3897c5f9568486dc5a97019cfc0e006b5
+FROM crashvb/supervisord:202610210041@sha256:689d6c587164f57d8ea8888265850c3d6c65e020d345a82f772eacfed9ec0f82
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:3da6ccd0b750c1895c467794e49673b3897c5f9568486dc5a97019cfc0e006b5" \
-	org.opencontainers.image.base.name="crashvb/supervisord:202508010207" \
+	org.opencontainers.image.base.digest="sha256:689d6c587164f57d8ea8888265850c3d6c65e020d345a82f772eacfed9ec0f82" \
+	org.opencontainers.image.base.name="crashvb/supervisord:202610210041" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Image containing jenkins." \
 	org.opencontainers.image.licenses="Apache-2.0" \
@@ -22,7 +22,7 @@ RUN mkdir --parents /usr/share/man/man1/ && \
 		gnupg \
 		jq \
 		libharfbuzz-dev \
-		openjdk-21-jre-headless \
+		openjdk-25-jre-headless \
 		openssh-client \
 		ssl-cert \
 		ttf-mscorefonts-installer \

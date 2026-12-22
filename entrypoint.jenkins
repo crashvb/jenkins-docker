@@ -11,6 +11,8 @@ if [[ ! -e "${EP_RUN}" ]] ; then
 
 	# Generate passwords (needed for CasC) ...
 	generate_password jenkins_admin
+	generate_password jenkins_codex
+	generate_password jenkins_gitolite
 	generate_password jenkins_prometheus
 
 	# Generate ssh keys ...
