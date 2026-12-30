@@ -2,12 +2,14 @@
 
 set -e -o pipefail
 
+: "${EP_RUN:?}" "${JENKINS_HOME:?}" "${JENKINS_SHARE:?}" "${JENKINS_VERSION:?}"
+
 # Note: Must be done every time as it is referenced in supervisord configuration
 generate_password jenkins_keystore
 
 # Configure: jenkins
 if [[ ! -e "${EP_RUN}" ]] ; then
-	log "Configuring $(basename "${0}") for first run ..."
+	logger_info "Configuring $(basename "${0}") for first run ..."
 
 	# Generate passwords (needed for CasC) ...
 	generate_password jenkins_admin
@@ -27,11 +29,11 @@ if [[ ! -e "${EP_RUN}" ]] ; then
 
 	# Generate java keystore ...
 	if [[ -e "${JENKINS_HOME}/jenkins.jks" ]] ; then
-		log "Using jenkins.jks from ${JENKINS_HOME} ..."
+		logger_info "Using jenkins.jks from ${JENKINS_HOME} ..."
 	else
-		log "Generating: jenkins.jks"
+		logger_info "Generating: jenkins.jks"
 
-		log "	p12"
+		logger_info "	p12"
 		# Note: The key password is derived from store password, and needs to be aligned for jenkins to start
 		openssl pkcs12 \
 			-certfile /etc/ssl/certs/jenkinsca.crt \
@@ -42,7 +44,7 @@ if [[ ! -e "${EP_RUN}" ]] ; then
 			-out /dev/shm/jenkins.p12 \
 			-passout "pass:${JENKINS_KEYSTORE_PASSWORD}"
 
-		log "	jks"
+		logger_info "	jks"
 		keytool \
 			-destalias jenkins.local \
 			-destkeystore "${JENKINS_HOME}/jenkins.jks" \
@@ -59,24 +61,24 @@ if [[ ! -e "${EP_RUN}" ]] ; then
 
 	# Volume initialization
 	if [[ ! -e "${JENKINS_HOME}/jenkins.war" ]] ; then
-		log "Initializing data volume ..."
+		logger_info "Initializing data volume ..."
 
-		log "Deploying: jenkins.war.${JENKINS_VERSION}"
+		logger_info "Deploying: jenkins.war.${JENKINS_VERSION}"
 		cp --no-clobber "${JENKINS_SHARE}/jenkins.war.${JENKINS_VERSION}" "${JENKINS_HOME}/jenkins.war"
 
-		log "Deploying reference ..."
+		logger_info "Deploying reference ..."
 		cp --no-clobber --recursive "${JENKINS_SHARE}/ref/"* "${JENKINS_HOME}/"
 	else
-		log "Skipping data volume initialization ..."
+		logger_info "Skipping data volume initialization ..."
 	fi
 
 	if [[ -n "${JENKINS_PLUGINS}" ]] ; then
-		log "Installing plugins: ${JENKINS_PLUGINS} ..."
+		logger_info "Installing plugins: ${JENKINS_PLUGINS} ..."
 		IFS="," read -a jenkins_plugins -r <<< "${JENKINS_PLUGINS}"
 		jenkins-plugin-cli --latest --latest-specified --plugin-download-directory "${JENKINS_HOME}/plugins/" --plugins "${jenkins_plugins[@]}" --view-security-warnings --war "${JENKINS_HOME}/jenkins.war"
 	fi
 
-	log "Applying ownership and permissions ..."
+	logger_info "Applying ownership and permissions ..."
 	find "${JENKINS_HOME}" \( \! -user jenkins -o \! -group jenkins \) -exec chown jenkins:jenkins {} \;
 fi
 
